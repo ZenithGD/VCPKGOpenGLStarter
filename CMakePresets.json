@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "vcpkg",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "LO_BUILD_TESTS": "OFF"
+      }
+    },
+    {
+      "name": "vcpkg_tests",
+      "inherits": "vcpkg",
+      "cacheVariables": {
+        "LO_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "lo_debug",
+      "configurePreset": "vcpkg",
+      "configuration": "Debug"
+    },
+    {
+      "name": "lo_release",
+      "configurePreset": "vcpkg",
+      "configuration": "Release"
+    },
+    {
+      "name": "lo_rel_with_deb",
+      "configurePreset": "vcpkg",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "lo_tests_debug",
+      "configurePreset": "vcpkg_tests",
+      "configuration": "Debug"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "lo_tests",
+      "configurePreset": "vcpkg_tests",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "stopOnFailure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "learnopengl",
+  "version-string": "0.1.0",
+  "dependencies": [
+    {
+      "name": "glad",
+      "platform": "windows"
+    },
+    "glfw3",
+    "glm",
+    "imgui",
+    "nlohmann-json",
+    "spdlog",
+    "stb"
+  ]
+}
